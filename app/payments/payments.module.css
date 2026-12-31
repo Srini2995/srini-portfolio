@@ -1,0 +1,207 @@
+/* Dense and quiet, for someone who looks at it all day. */
+.page {
+  --deep: #06302f;
+  --line: #b9d2cf;
+
+  background: #e6f1ef;
+  color: var(--deep);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 780;
+  letter-spacing: -0.03em;
+}
+
+.desk {
+  margin-top: 2rem;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.8fr;
+  background: var(--deep);
+  color: #fff;
+}
+
+.totals div {
+  padding: 1rem 1.25rem;
+}
+
+.totals div + div {
+  border-left: 1px solid #3d6b68;
+}
+
+.totals dt {
+  color: #b5dcd6;
+}
+
+.totals dd {
+  font-size: clamp(1.25rem, 3.4vw, 2.125rem);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 1.25rem 0;
+}
+
+.filters {
+  display: flex;
+}
+
+.filters button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--deep);
+  font-weight: 600;
+}
+
+.filters button + button {
+  border-left: 0;
+}
+
+.filters button:hover {
+  background: #e6f1ef;
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--deep);
+  color: #fff;
+}
+
+.search {
+  display: flex;
+  flex: 1 1 14rem;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--deep);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.search input::placeholder {
+  color: #56716f;
+}
+
+.pause {
+  min-width: 6rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--deep);
+  font-weight: 600;
+}
+
+.pause:hover {
+  background: #e6f1ef;
+}
+
+.note {
+  min-height: 2.25rem;
+  padding: 0.4rem 1.25rem;
+  color: #04635b;
+  font-weight: 600;
+}
+
+.scroll {
+  height: 34rem;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 46rem;
+}
+
+.table th,
+.table td {
+  height: 2.5rem;
+  padding-inline: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  box-shadow: inset 0 -2px 0 var(--deep);
+}
+
+.table .right {
+  text-align: right;
+}
+
+.table td.right {
+  font-weight: 650;
+}
+
+.status {
+  font-weight: 650;
+}
+
+.reason {
+  margin-inline: 0.75rem;
+  color: #6a2013;
+}
+
+.retry {
+  min-height: 1.9rem;
+  padding-inline: 0.75rem;
+  background: #a82711;
+  color: #fff;
+  font-weight: 650;
+}
+
+.retry:hover {
+  background: #7e1a09;
+}
+
+.table tr[data-status='failed'] {
+  background: #ffefeb;
+}
+
+.table tr[data-status='failed'] .status {
+  color: #a82711;
+}
+
+.table tr[data-status='pending'] .status {
+  color: #7a5200;
+}
+
+.table tr[data-status='paid'] .status {
+  color: #04635b;
+}
+
+/* A new row glows once so the eye can find it. */
+.table tbody tr:first-child {
+  animation: arrive 1.2s ease-out;
+}
+
+@keyframes arrive {
+  from {
+    background: #b9f3e8;
+  }
+}
+
+.none {
+  padding: 2rem 1.25rem;
+  font-size: 1.0625rem;
+}

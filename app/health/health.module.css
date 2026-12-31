@@ -1,0 +1,200 @@
+/* Black on yellow has very strong contrast. Large type, square edges, no motion. */
+.page {
+  background: #fff04d;
+  color: #000;
+  font-family: var(--font-legible), sans-serif;
+  font-size: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: 1.375rem;
+}
+
+.form {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 46rem;
+  margin-top: 2.5rem;
+}
+
+.form legend,
+.picker h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 750;
+}
+
+.options,
+.times {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.times {
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+
+.options label,
+.times label {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: 1rem;
+  border: 3px solid #000;
+  background: #fff;
+  font-weight: 600;
+}
+
+.options input,
+.times input {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: #000;
+}
+
+.options label:has(:checked),
+.times label:has(:checked) {
+  background: #000;
+  color: #fff;
+}
+
+.options input:checked,
+.times input:checked {
+  accent-color: #fff04d;
+}
+
+.options label:has(:focus-visible),
+.times label:has(:focus-visible) {
+  outline: 4px solid #0a3cff;
+  outline-offset: 3px;
+}
+
+.options input:focus-visible,
+.times input:focus-visible {
+  outline: none;
+}
+
+.picker {
+  max-width: 34rem;
+}
+
+.month {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 3.5rem;
+  align-items: center;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.month button {
+  height: 3.5rem;
+  border: 3px solid #000;
+  background: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.month button:disabled {
+  border-style: dashed;
+  background: none;
+  cursor: not-allowed;
+}
+
+.picker table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.picker th {
+  height: 2.5rem;
+  font-weight: 700;
+}
+
+.picker td button {
+  width: 100%;
+  height: 3.25rem;
+  border: 3px solid #000;
+  background: #fff;
+  font-weight: 700;
+}
+
+.picker td button:hover:not([aria-disabled='true']) {
+  background: #d9e2ff;
+}
+
+.picker td button[aria-disabled='true'] {
+  border-color: transparent;
+  background: none;
+  font-weight: 400;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.picker td[aria-selected='true'] button {
+  background: #000;
+  color: #fff;
+}
+
+.picker button:focus-visible,
+.submit:focus-visible {
+  outline: 4px solid #0a3cff;
+  outline-offset: 2px;
+}
+
+.picked {
+  margin-top: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.error {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 3px solid #000;
+  background: #fff;
+  font-weight: 700;
+}
+
+.submit {
+  justify-self: start;
+  min-height: 4rem;
+  padding-inline: 2rem;
+  background: #000;
+  color: #fff;
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.submit:hover {
+  background: #0a3cff;
+}
+
+.done {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  max-width: 40rem;
+  margin-top: 2.5rem;
+  padding: 2rem;
+  border: 3px solid #000;
+  background: #fff;
+  font-size: 1.5rem;
+}
+
+.done h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
