@@ -1,0 +1,74 @@
+.start {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  max-width: 36rem;
+  font-size: 1.1875rem;
+}
+
+.round {
+  max-width: 34rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: #ffe3ec;
+}
+
+.roundHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.roundHead h2 {
+  font-family: var(--font-editorial), serif;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 1.75rem;
+  font-weight: 750;
+}
+
+.result {
+  display: grid;
+  justify-items: start;
+  gap: 2rem;
+}
+
+.headline {
+  font-family: var(--font-editorial), serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.table {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1px solid #e3cdd4;
+  text-align: left;
+}
+
+.table thead th {
+  font-size: 1.25rem;
+}
+
+.table td:last-child {
+  font-weight: 750;
+}

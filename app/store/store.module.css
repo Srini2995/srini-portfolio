@@ -1,0 +1,469 @@
+/* A magazine, not a shelf: one big cover line, colour blocks, high-contrast serif. */
+.shop {
+  --wine: #3a0014;
+  --line: #e3cdd4;
+
+  min-height: 70vh;
+  background: #fff;
+  color: var(--wine);
+}
+
+.notice {
+  padding: 0.5rem 1rem;
+  background: var(--wine);
+  color: #fff;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  font-family: var(--font-editorial), serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.shopNav {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 600;
+}
+
+.shopNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.shopNav a:hover,
+.crumbs a:hover,
+.lineName:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.cover {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.coverTitle,
+.pageTitle,
+.productText h1 {
+  font-family: var(--font-editorial), serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.coverTitle {
+  font-size: clamp(3rem, 8.6vw, 7.5rem);
+}
+
+.pageTitle {
+  margin-block: 1.5rem 2rem;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border-block: 2px solid var(--wine);
+  font-weight: 600;
+}
+
+.filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+}
+
+.filters a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.filters a[aria-current] {
+  box-shadow: inset 0 -5px 0 #d8315b;
+}
+
+.sort {
+  margin-left: auto;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 1rem;
+}
+
+.card a {
+  display: grid;
+}
+
+.cardArt {
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+}
+
+.cardArt svg {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card a:hover .cardArt svg {
+  transform: scale(1.06);
+}
+
+.cardName {
+  margin-top: 0.75rem;
+  font-family: var(--font-editorial), serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 550;
+  line-height: 1.1;
+}
+
+.cardPrice {
+  font-weight: 700;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  padding-block: 0.5rem;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-inline: 0.6rem;
+}
+
+.crumbs li {
+  min-height: 2rem;
+}
+
+.crumbs a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.product {
+  display: grid;
+  gap: 2rem 4rem;
+}
+
+.productArt {
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+}
+
+.productText {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+}
+
+.productText h1 {
+  font-size: clamp(3rem, 6.5vw, 5.5rem);
+}
+
+.productLong {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+}
+
+.bill div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.bill dd {
+  font-weight: 650;
+}
+
+.billTotal {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  border: 2px solid var(--wine);
+  font-weight: 700;
+}
+
+.primary {
+  background: var(--wine);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: #7d0f35;
+}
+
+.primary:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.secondary:hover {
+  background: #ffe3ec;
+}
+
+.addRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.added {
+  min-height: 2rem;
+  padding-top: 0.4rem;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1.5rem;
+  border-top: 2px solid var(--wine);
+}
+
+.facts li {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.cart {
+  display: grid;
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+
+.lines {
+  border-top: 2px solid var(--wine);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.lineArt {
+  aspect-ratio: 5 / 6;
+}
+
+.lineName {
+  display: block;
+  font-family: var(--font-editorial), serif;
+  font-size: 1.5rem;
+  font-weight: 550;
+  line-height: 1.15;
+}
+
+.lineTotal {
+  font-weight: 700;
+}
+
+.steps {
+  display: inline-grid;
+  grid-template-columns: 2.75rem 2.5rem 2.75rem;
+  align-items: center;
+  margin-top: 0.6rem;
+  border: 2px solid var(--wine);
+  font-weight: 700;
+  text-align: center;
+}
+
+.steps button {
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+}
+
+.steps button:hover:not(:disabled) {
+  background: #ffe3ec;
+}
+
+.steps button:disabled {
+  color: #927780;
+  cursor: not-allowed;
+}
+
+.summary {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #ffe3ec;
+}
+
+.summary .bill div {
+  border-color: #dfaebd;
+}
+
+.summaryTitle {
+  font-family: var(--font-editorial), serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label,
+.payment legend {
+  font-weight: 650;
+}
+
+.field input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding-inline: 0.9rem;
+  border: 2px solid var(--wine);
+  background: #fff;
+  font-size: 1.125rem;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #c1002f;
+  background: #fff3f5;
+}
+
+.error {
+  color: #c1002f;
+  font-weight: 650;
+}
+
+.place {
+  min-height: 1.6em;
+  margin-top: -0.75rem;
+  color: #0b6b4f;
+  font-weight: 650;
+}
+
+.payment {
+  display: grid;
+}
+
+.payment legend {
+  margin-bottom: 0.35rem;
+}
+
+.payment label {
+  display: grid;
+  grid-template-columns: auto 4rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-inline: 0.9rem;
+  border: 2px solid var(--wine);
+}
+
+.payment label + label {
+  border-top: 0;
+}
+
+.payment label:has(:checked) {
+  background: #ffe3ec;
+}
+
+.payment input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--wine);
+}
+
+.receipt {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 38rem;
+}
+
+.receipt .pageTitle {
+  margin-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem 1.25rem;
+  }
+
+  /* The first product gets a spread of its own. */
+  .card:first-child {
+    grid-row: span 2;
+    grid-column: span 2;
+  }
+
+  /* In the full list the eighth one closes the last row. */
+  .card:nth-child(8) {
+    grid-column: span 2;
+  }
+
+  .card:first-child .cardArt,
+  .card:nth-child(8) .cardArt {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .card:first-child a,
+  .card:nth-child(8) a {
+    grid-template-rows: 1fr auto auto auto;
+    height: 100%;
+  }
+
+  .card:first-child .cardName {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .product {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cart {
+    grid-template-columns: 1fr 24rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .cover {
+    grid-template-columns: 1fr 18rem;
+  }
+}
