@@ -33,6 +33,20 @@ Each one says what was chosen, why, and what it costs.
 - **The checkout form works before JavaScript loads**, because it is a real form with a server action.
 - **Nothing personal is kept.** Name, mobile number and address are checked and dropped.
 
+## Assistant
+
+**It is a search, not AI.** Answers are written by hand in `content/answers.ts`. A question is matched to one by its rarest words, with endings trimmed and one typing mistake forgiven.
+
+- Why: it costs nothing to run, needs no key, works offline once loaded, and can't make up a fact about me.
+- Cost: it only knows what I wrote. Below a set score it says it doesn't know and gives my email address.
+- It says it isn't AI, in the panel and when asked.
+
+**It works the demos instead of describing them.** `lib/assistant/bridge.ts` passes a command to a demo, and holds it until the demo has loaded.
+
+**The job check lists what is missing too.** A tool that only finds matches would be no use to a recruiter. It matches words, and says so.
+
+**Only the button is on the page at first.** That adds under 1 KB of JavaScript. The rest loads when it is opened.
+
 ## Search engines
 
 - One function builds the title, description, canonical address and share tags, so no page can forget one. A browser test checks every address in the sitemap.

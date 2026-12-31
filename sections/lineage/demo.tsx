@@ -3,6 +3,7 @@
 import { Handle, Position, ReactFlow, type Edge, type Node, type NodeProps } from '@xyflow/react';
 import '@xyflow/react/dist/base.css';
 import { useState } from 'react';
+import { useDemoCommands } from '@/lib/assistant/bridge';
 import {
   fields,
   flowId,
@@ -55,6 +56,7 @@ const words = program.map((line) => line.split(/([A-Z]+(?:-[A-Z]+)+)/));
 
 export default function LineageGraph() {
   const [picked, setPicked] = useState('WS-NET-PAY');
+  useDemoCommands('lineage', (command) => setPicked(command.field));
   const trace = traceBack(picked);
   const sources = sourcesOf(trace);
 

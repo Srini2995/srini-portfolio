@@ -1,0 +1,204 @@
+.corner {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 45;
+}
+
+/* Leaves room for the X-ray results at the bottom of the screen. */
+:global([data-xray-on]) .corner {
+  bottom: 7.5rem;
+}
+
+.open,
+.loading {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-bloom);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 3px #fff;
+  font-weight: 700;
+}
+
+.open:hover {
+  background: #fff;
+}
+
+.open:focus-visible {
+  outline-offset: 5px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(25rem, calc(100vw - 1.5rem));
+  height: min(36rem, calc(100svh - 6rem));
+  border: 2px solid var(--color-ink);
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  background: var(--color-bloom);
+}
+
+.head h2 {
+  font-size: 1.1875rem;
+  font-weight: 750;
+}
+
+.head button {
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  font-weight: 650;
+}
+
+.head button:hover {
+  background: #fff;
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+
+.log:focus-visible {
+  outline-offset: -4px;
+}
+
+.small {
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.turn {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.question {
+  justify-self: end;
+  max-width: 85%;
+  padding: 0.5rem 0.8rem;
+  background: var(--color-ink);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 0.8rem;
+  border-left: 4px solid var(--color-bloom-deep);
+}
+
+.answer a {
+  justify-self: start;
+  padding-block: 0.35rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.job {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.job h3 {
+  margin-top: 0.4rem;
+  font-weight: 750;
+}
+
+.starters {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.starters button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--color-ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+.starters button:hover {
+  background: var(--color-bloom);
+}
+
+.form {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.form label {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.form div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.form textarea {
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 2px solid var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+}
+
+.form button {
+  padding-inline: 1.1rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.form button:hover {
+  background: #4a1766;
+}
+
+/* On a phone it covers the lower half, so a demo stays visible above it. */
+@media (max-width: 40rem) {
+  .corner:has(.panel) {
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  .panel {
+    width: 100%;
+    height: 52svh;
+    border-width: 2px 0 0;
+  }
+}
+
+@media print {
+  .corner {
+    display: none;
+  }
+}

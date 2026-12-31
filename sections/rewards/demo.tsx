@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useDemoCommands } from '@/lib/assistant/bridge';
 import { formatMarket, marketIds, markets, type Market } from '@/lib/markets';
 import styles from './rewards.module.css';
 
@@ -25,6 +26,8 @@ export default function RewardsApp() {
     setClipped(new Set());
     setFlipped(new Set());
   }
+
+  useDemoCommands('rewards', (command) => choose(command.market));
 
   return (
     <div>

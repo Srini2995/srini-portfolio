@@ -19,6 +19,8 @@ I'm Srini, a senior frontend engineer in Bengaluru. This site is nine years of m
 
 Press **X-ray this page** in the header to see which parts are plain HTML, which run JavaScript, how much each demo downloaded, and how fast the page is on your own device.
 
+Press **Ask about my work** on any page to ask a question, run a demo by typing ("show the rewards app in French"), or paste a job description and see which skills match. It is a search over answers I wrote, not AI. It runs in the browser, sends nothing anywhere and costs nothing to run.
+
 All demo data is invented. The shop sells nothing, the payments are made up, and no client code, screens or data are used anywhere.
 
 ## Run it
@@ -71,9 +73,9 @@ Next.js 16.5 (App Router, Cache Components), React 19.3 with the React Compiler,
 ```
 app/          pages, share images, sitemap, robots, manifest, llms.txt
 sections/     one folder per home page section: words, demo, styles
-components/   header, footer, X-ray view, lazy demos, build notes
-content/      every fact about me, in one file
-lib/          rules with no React in them: cart, quote, lineage, calendar
+components/   header, footer, X-ray view, assistant, lazy demos, build notes
+content/      every fact about me, and the assistant's answers
+lib/          rules with no React in them: cart, quote, lineage, calendar, assistant
 styles/       fonts, and which page loads which
 tests/        unit and browser tests
 docs/         why it is built this way, and a guided tour of the code

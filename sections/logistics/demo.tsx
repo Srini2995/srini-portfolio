@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useReducer, useState, type CSSProperties } from 'react';
+import { useDemoCommands } from '@/lib/assistant/bridge';
 import {
   chosenServices,
   initialPlan,
@@ -42,6 +43,11 @@ export default function ShipmentPlanner() {
     dispatch(action);
     setStop(null);
   }
+
+  useDemoCommands('logistics', (command) => {
+    dispatch({ type: 'useSet', set: command.set });
+    setStop(0);
+  });
 
   const days = totalDays(plan.chosen);
   const current = stop === null ? undefined : stops[stop];

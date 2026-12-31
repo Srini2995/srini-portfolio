@@ -90,6 +90,28 @@
   contain-intrinsic-size: auto 60rem;
 }
 
+/* The assistant scrolls to a demo. That only lands right if everything above it has its real height. */
+[data-draw-all] .draw-late {
+  content-visibility: visible;
+}
+
+/* Then it outlines the demo for a moment. */
+[data-shown] {
+  animation: shown 1.8s ease-out;
+}
+
+@keyframes shown {
+  from {
+    outline: 6px solid var(--color-bloom-deep);
+    outline-offset: 6px;
+  }
+
+  to {
+    outline: 6px solid transparent;
+    outline-offset: 6px;
+  }
+}
+
 /* X-ray view */
 [data-xray-on] [data-xray] {
   position: relative;

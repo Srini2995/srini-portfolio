@@ -153,3 +153,21 @@ Files: `lib/calendar.ts`, `app/health/date-picker.tsx`
 ```bash
 npx vitest run -t "calendar"
 ```
+
+## 10. The assistant's search
+
+Files: `lib/assistant/search.ts`, `content/answers.ts`
+
+- `toWords` drops words that say nothing, like "have" and "about".
+- `stem` cuts endings, so "mentored" and "mentoring" become the same word.
+- `weight` gives rare words more say. "Bosch" appears in few answers, so it decides more than "React".
+- `isTypo` accepts one wrong, missing, extra or swapped letter, in words of five letters or more.
+- `findAnswer` divides the score by the best score possible. Below 0.45 it returns nothing.
+
+**They may ask:** Why not use an AI model? The list of facts is short and must be right. A search can't invent an answer, needs no server and costs nothing. A model would be the better choice for long documents, or for questions nobody planned for.
+
+**Type it:** `isTypo` and `findAnswer`.
+
+```bash
+npx vitest run tests/unit/assistant.test.ts
+```

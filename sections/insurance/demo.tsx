@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useDemoCommands } from '@/lib/assistant/bridge';
 import { MAX_AGE, monthlyPrice, type Animal, type Cover } from '@/lib/quote';
 import styles from './insurance.module.css';
 
@@ -24,6 +25,13 @@ export default function InsuranceForm() {
   /** How much has been moved to React, from 0 to 100. */
   const [migrated, setMigrated] = useState(START);
   const frame = useRef<HTMLDivElement>(null);
+
+  useDemoCommands('insurance', (command) => {
+    if (command.animal) setAnimal(command.animal);
+    if (command.age !== undefined) setAge(command.age);
+    if (command.cover) setCover(command.cover);
+    setMigrated(100);
+  });
 
   const price = monthlyPrice({ animal, age, cover });
   const priceText = `SEK ${price} a month`;
