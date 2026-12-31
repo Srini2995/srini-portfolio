@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-text), system-ui, sans-serif;
+
+  /* Bengaluru's trumpet trees turn this pink every winter. */
+  --color-bloom: #ffa6c9;
+  --color-bloom-deep: #ff7fb0;
+  --color-ink: #2a0a3c;
+  --color-ink-soft: #5b3f6b;
+  --color-paper: #ffffff;
+
+  /* One ground colour per industry, shared by its section and the hero band. */
+  --color-insurance: #cfeee0;
+  --color-rewards: #ffc629;
+  --color-logistics: #0b3b9c;
+  --color-lineage: #04140a;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+/* The page grid. Every section uses it, whatever else changes. */
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Sections below the first screen are not drawn until the visitor gets close. */
+@utility draw-late {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}
+
+/* X-ray view */
+[data-xray-on] [data-xray] {
+  position: relative;
+  outline: 3px dashed #d6006c;
+  outline-offset: -3px;
+}
+
+[data-xray-on] [data-xray='server'] {
+  outline-color: #0047ff;
+}
+
+[data-xray-on] [data-xray]::before {
+  content: attr(data-xray-label);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 5;
+  padding: 0.25rem 0.6rem;
+  background: #d6006c;
+  color: #fff;
+  font: 600 0.8125rem/1.4 var(--font-sans);
+}
+
+[data-xray-on] [data-xray='server']::before {
+  background: #0047ff;
+}
