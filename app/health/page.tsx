@@ -12,6 +12,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'A healthcare booking demo built for accessibility first: a date picker that works fully by keyboard, large legible text and strong contrast.',
   path: '/health',
+  image: '/health/opengraph-image',
 });
 
 const indianDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' });

@@ -1,5 +1,7 @@
 # Srinivasa KG, portfolio
 
+**Live: https://srini-portfolio-ochre.vercel.app**
+
 I'm Srini, a senior frontend engineer in Bengaluru. This site is nine years of my work as things you can use: every industry I've built for is a small working product on the page.
 
 ![Home page: a pink introduction above four bands named Insurance, Rewards, Logistics and Data lineage](docs/home.png)

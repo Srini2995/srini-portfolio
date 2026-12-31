@@ -27,8 +27,12 @@ interface PageMeta {
   description: string;
   path: string;
   index?: boolean;
-  /** Share picture. A page with its own opengraph-image file uses that one instead. */
-  image?: '/opengraph-image' | '/store/opengraph-image';
+  /** The picture shown when the page is shared. Each one is an opengraph-image file in app/. */
+  image?:
+    | '/opengraph-image'
+    | '/store/opengraph-image'
+    | '/payments/opengraph-image'
+    | '/health/opengraph-image';
 }
 
 /** One place that builds title, description, canonical and share tags for a page. */

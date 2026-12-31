@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'A fintech dashboard demo in React and Next.js: live transactions, instant search and filters, and a retry for failed payments. All data is invented.',
   path: '/payments',
+  image: '/payments/opengraph-image',
 });
 
 export default function PaymentsPage() {

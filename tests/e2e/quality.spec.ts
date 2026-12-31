@@ -71,7 +71,11 @@ test('every public page has complete and unique search tags', async ({ page, req
     expect(description?.length ?? 999, `description of ${pathname}`).toBeLessThanOrEqual(165);
     expect(new URL(canonical ?? '').pathname).toBe(pathname);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /./);
+    const area = ['/store', '/payments', '/health'].find((path) => pathname.startsWith(path)) ?? '';
+    const image = await page.locator('meta[property="og:image"]').first().getAttribute('content');
+    const { pathname: imagePath } = new URL(image ?? '');
+    expect(imagePath, `share picture of ${pathname}`).toBe(`${area}/opengraph-image`);
+    expect((await request.get(imagePath)).headers()['content-type']).toBe('image/png');
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 
     titles.add(title);

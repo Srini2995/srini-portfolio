@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'A working ecommerce demo in Next.js: server-rendered products, an instant cart, and a one-page guest checkout that shows the full price from the start.',
   path: '/store',
+  image: '/store/opengraph-image',
 });
 
 interface Filters {
