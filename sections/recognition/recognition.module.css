@@ -1,0 +1,113 @@
+.section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: #c9b6ff;
+  color: #24104f;
+}
+
+.title {
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.board {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin-top: 2.75rem;
+}
+
+/* Two bites out of the edge where the stub tears off. */
+.ticket {
+  --stub: 11rem;
+  --bite: 0.8rem;
+
+  display: grid;
+  grid-template-columns: 1fr var(--stub);
+  background: #fff;
+  mask:
+    radial-gradient(circle var(--bite) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100%
+      51% no-repeat,
+    radial-gradient(circle var(--bite) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom /
+      100% 51% no-repeat;
+  transform: rotate(var(--lean));
+  transition: transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.ticket:nth-child(3n + 1) {
+  --lean: -1.4deg;
+}
+
+.ticket:nth-child(3n + 2) {
+  --lean: 1deg;
+}
+
+.ticket:nth-child(3n) {
+  --lean: -0.5deg;
+}
+
+.ticket:hover {
+  transform: none;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+}
+
+.main h3 {
+  font-size: 1.6rem;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+  border-left: 2px dashed #9a83dd;
+}
+
+@media (min-width: 60rem) {
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* The hackathon win is the big one. */
+  .ticket:first-child {
+    --stub: 17rem;
+
+    grid-column: span 2;
+    font-size: 1.25rem;
+  }
+
+  .ticket:first-child .main {
+    padding: 2.25rem;
+  }
+
+  .ticket:first-child .stub {
+    padding: 2.25rem 2rem;
+  }
+
+  .ticket:first-child h3 {
+    font-size: 3.25rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .ticket {
+    --stub: 9rem;
+  }
+
+  .stub {
+    font-size: 0.9375rem;
+  }
+
+  .main,
+  .stub {
+    padding: 1.1rem 0.8rem;
+  }
+}

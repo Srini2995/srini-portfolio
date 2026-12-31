@@ -1,0 +1,171 @@
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: calc(100svh - 3.25rem);
+  background: var(--color-bloom);
+}
+
+.intro {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: end;
+  padding-block: clamp(2rem, 5vh, 4rem) clamp(1.75rem, 4vh, 3rem);
+}
+
+.title {
+  max-width: 19ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.35rem, 5.4vw, 4.75rem);
+  font-stretch: 88%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.side {
+  max-width: 26rem;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  border: 2px solid var(--color-ink);
+  font-weight: 650;
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.primary:hover {
+  background: #4a1766;
+}
+
+.secondary:hover {
+  background: var(--color-paper);
+}
+
+.bands {
+  display: flex;
+  flex-direction: column;
+  min-height: 21rem;
+}
+
+.band {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  overflow: hidden;
+  transition: flex-grow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bandInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.name {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.6rem, 7.2vw, 6rem);
+  font-stretch: 100%;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: font-stretch 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.years {
+  flex: none;
+  font-weight: 600;
+}
+
+.band:focus-visible {
+  outline-offset: -6px;
+}
+
+@media (hover: hover) {
+  .band:hover {
+    flex-grow: 1.7;
+  }
+
+  .band:hover .name {
+    font-stretch: 125%;
+  }
+}
+
+.band:focus-visible .name {
+  font-stretch: 125%;
+}
+
+.insurance {
+  background: var(--color-insurance);
+  color: #0b4a3a;
+}
+
+.rewards {
+  background: var(--color-rewards);
+  color: #a30034;
+}
+
+.logistics {
+  background: var(--color-logistics);
+  color: #fff;
+}
+
+.lineage {
+  background: var(--color-lineage);
+  color: #6dff9c;
+}
+
+/* As the visitor scrolls away, the names squeeze like a concertina. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .name {
+      animation: squeeze linear both;
+      animation-range: 0 90vh;
+      animation-timeline: scroll(root);
+    }
+
+    .band:hover .name,
+    .band:focus-visible .name {
+      animation: none;
+    }
+  }
+}
+
+@keyframes squeeze {
+  from {
+    font-stretch: 112%;
+  }
+
+  to {
+    font-stretch: 75%;
+  }
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .years {
+    font-size: 0.9375rem;
+  }
+}

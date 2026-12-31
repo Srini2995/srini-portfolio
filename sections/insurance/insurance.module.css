@@ -1,0 +1,228 @@
+.section {
+  --green: #0b4a3a;
+
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--color-insurance);
+  color: var(--green);
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem 4rem;
+  align-items: center;
+}
+
+.title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  box-shadow: 0 18px 40px -18px rgb(11 74 58 / 45%);
+}
+
+.old,
+.new {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: 3.25rem repeat(4, 5rem);
+}
+
+/* The old page, with the system fonts and bevels it would have had. */
+.old {
+  background: #c3c3c3;
+  color: #000;
+  font:
+    1rem/1.3 'Times New Roman',
+    Times,
+    serif;
+}
+
+.oldBar {
+  display: flex;
+  align-items: center;
+  margin: 3px;
+  padding-inline: 0.75rem;
+  background: #000080;
+  color: #fff;
+  font:
+    700 0.875rem Tahoma,
+    Verdana,
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.oldRow {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  padding-inline: 1rem;
+}
+
+.oldInput {
+  width: 9rem;
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 2px inset #e8e8e8;
+  background: #fff;
+  font:
+    0.875rem 'Courier New',
+    monospace;
+}
+
+.new {
+  background: #fff;
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.newBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 1.25rem;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+
+.newRow {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0 1.25rem 0 1rem;
+  border: 0;
+  border-top: 1px solid #d5e9e0;
+}
+
+.label {
+  float: left;
+  width: 40%;
+  font-weight: 600;
+}
+
+div.newRow .label {
+  width: auto;
+}
+
+/* A legend can't be a grid item, so these rows line up with a float instead. */
+fieldset.newRow {
+  display: flow-root;
+  padding-top: 1.05rem;
+}
+
+fieldset.newRow .label {
+  padding-top: 0.6rem;
+}
+
+.choices {
+  display: flex;
+  margin-left: 40%;
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 2.75rem;
+  border: 2px solid var(--green);
+  font-weight: 600;
+}
+
+.choice + .choice {
+  border-left: 0;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  background: var(--green);
+  color: #fff;
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid #e0427b;
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.age {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.age input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  accent-color: var(--green);
+}
+
+.age span {
+  width: 1.5rem;
+  text-align: right;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  left: var(--cut);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  margin-left: -1.375rem;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.handle::before {
+  content: '';
+  position: absolute;
+  inset-block: -0.75rem;
+  width: 4px;
+  background: #e0427b;
+}
+
+.grip {
+  position: absolute;
+  bottom: -1.4rem;
+  width: 2.75rem;
+  height: 2.25rem;
+  background:
+    linear-gradient(#fff, #fff) center / 2px 1rem no-repeat,
+    linear-gradient(#fff, #fff) calc(50% - 6px) center / 2px 1rem no-repeat,
+    linear-gradient(#fff, #fff) calc(50% + 6px) center / 2px 1rem no-repeat,
+    #e0427b;
+}
+
+.status {
+  margin-top: 2.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 60rem) {
+  .grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}

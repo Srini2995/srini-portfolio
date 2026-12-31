@@ -1,0 +1,96 @@
+.section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: #ff6b4a;
+  color: #2b0a02;
+}
+
+.title {
+  font-family: var(--font-terminal), monospace;
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin-top: 2.75rem;
+}
+
+/* A game cartridge: ridges on top, a sticker, a notch at the foot. */
+.cartridge {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2.5rem 1rem 1.75rem;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 30%) 0 4px, transparent 4px 10px) 50% 0.75rem /
+      calc(100% - 3rem) 1rem no-repeat,
+    var(--shell);
+  color: #fff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.75rem),
+    calc(100% - 1.5rem) calc(100% - 0.75rem),
+    calc(100% - 1.5rem) 100%,
+    1.5rem 100%,
+    1.5rem calc(100% - 0.75rem),
+    0 calc(100% - 0.75rem)
+  );
+}
+
+.sticker {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 9.5rem;
+  padding: 0.75rem;
+  background: var(--sticker);
+  color: #1a1024;
+}
+
+.sticker h3 {
+  font-family: var(--font-terminal), monospace;
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.kind {
+  font-weight: 650;
+}
+
+.made {
+  margin-top: auto;
+  padding-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.a {
+  --shell: #2a2438;
+  --sticker: #ffe14d;
+}
+
+.b {
+  --shell: #1f4d3a;
+  --sticker: #9ef0c0;
+}
+
+.c {
+  --shell: #213a7a;
+  --sticker: #a9c8ff;
+}
+
+.d {
+  --shell: #6b1f4f;
+  --sticker: #ffb8e0;
+}
+
+.e {
+  --shell: #5c3310;
+  --sticker: #ffd2a1;
+}

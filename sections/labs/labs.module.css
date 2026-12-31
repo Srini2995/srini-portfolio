@@ -1,0 +1,158 @@
+.section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: #fff;
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem 4rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  font-weight: 760;
+  letter-spacing: -0.025em;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.grid h3 {
+  line-height: 1.1;
+}
+
+.store {
+  display: flex;
+  flex-direction: column;
+  background: #ffe3ec;
+  color: #3a0014;
+}
+
+.shelf {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+}
+
+.storeText {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.store h3 {
+  font-family: var(--font-editorial), serif;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.storeButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  border: 2px solid #3a0014;
+  font-weight: 650;
+}
+
+.storeButton:first-child,
+.storeButton:hover {
+  background: #3a0014;
+  color: #fff;
+}
+
+.storeButton:first-child:hover {
+  background: #7d0f35;
+}
+
+.payments,
+.health {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* The whole panel is clickable, but there is only one link for a screen reader. */
+.payments a::after,
+.health a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.payments a:hover,
+.health a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.payments {
+  background: #06302f;
+  color: #e3fbf7;
+}
+
+.payments h3 {
+  font-size: 1.6rem;
+  font-weight: 720;
+}
+
+.payments ul {
+  margin-top: auto;
+  border-top: 1px solid #3d6b68;
+  font-variant-numeric: tabular-nums;
+}
+
+.payments li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid #3d6b68;
+}
+
+.payments li[data-status='failed'] {
+  color: #ffb3a8;
+}
+
+.health {
+  justify-content: center;
+  background: #fff04d;
+  color: #000;
+  font-family: var(--font-legible), sans-serif;
+  font-size: 1.375rem;
+}
+
+.health h3 {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 800;
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .grid {
+    grid-template-columns: 7fr 5fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .store {
+    grid-row: span 2;
+  }
+}
